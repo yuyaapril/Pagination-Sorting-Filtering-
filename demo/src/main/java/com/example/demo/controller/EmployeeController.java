@@ -23,8 +23,8 @@ private EmployeeService employeeService;
 public List<Employee> getEmployees(@RequestParam int pageNo,
                                    @RequestParam int pageSize,
                                    @RequestParam String sortBy,
-                                   @RequestParam String sortDir
-                                   ) {
+                                   @RequestParam String sortDir,
+                                   @RequestParam(required = false) String search) {
             //(@RequestParam(required = false ,defaultValue = "1") int pageNo,
             //@RequestParam (required = false ,defaultValue = "5") int pageSize)
             //(@RequestParam(required = false ,defaultValue = "id") String sortBy,
@@ -36,7 +36,7 @@ public List<Employee> getEmployees(@RequestParam int pageNo,
             } else {
                 sort = Sort.by(sortBy).descending();
             }
-    return employeeService.fetchAllEmployees(PageRequest.of(pageNo-1, pageSize , sort));
+    return employeeService.fetchAllEmployees(PageRequest.of(pageNo-1, pageSize , sort),search);
 
 }
 }
