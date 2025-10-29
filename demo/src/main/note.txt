@@ -3,3 +3,6 @@ What is pagination,sorting,filtering and how does it work?
 Pagination	: Divide data into pages
 Sorting	: Arrange order
 Filtering	Show only matching data
+
+pagination formula
+offset = (PageNo - 1)*PageSize
